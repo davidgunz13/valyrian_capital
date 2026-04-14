@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Valyrian Capital — Request a Pricing Quote</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --black:       #09090e;
+      --surface:     #0d0c15;
+      --surface-2:   #121120;
+      --gold:        #C4A455;
+      --gold-light:  #D4B870;
+      --gold-dim:    rgba(196, 164, 85, 0.12);
+      --gold-border: rgba(196, 164, 85, 0.18);
+      --text:        #ede8de;
+      --text-muted:  #b8b0a0;
+      --text-dim:    #8a8278;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--text);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 200;
+      background: rgba(9, 9, 14, 0.9);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--gold-border);
+      padding: 0 56px;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    nav img { height: 38px; width: auto; }
+    .nav-right { display: flex; align-items: center; gap: 32px; }
+    .nav-link {
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: .18em;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color .2s;
+    }
+    .nav-link:hover { color: var(--gold); }
+    .nav-cta {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: .2em;
+      color: var(--black);
+      background: var(--gold);
+      text-decoration: none;
+      padding: 11px 28px;
+      display: inline-block;
+      transition: background .2s;
+    }
+    .nav-cta:hover { background: var(--gold-light); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 140px 48px 100px;
+      position: relative;
+      overflow: hidden;
+      background: var(--black);
+    }
+    .hero-glow {
+      position: absolute;
+      top: -200px; left: 50%;
+      transform: translateX(-50%);
+      width: 900px; height: 600px;
+      background: radial-gradient(ellipse, rgba(196,164,85,.09) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(196,164,85,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(196,164,85,.035) 1px, transparent 1px);
+      background-size: 72px 72px;
+      mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, black 20%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, black 20%, transparent 100%);
+    }
+    .hero-eyebrow {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: .38em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 32px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      animation: fadeUp .8s ease both;
+    }
+    .hero-eyebrow::before,
+    .hero-eyebrow::after {
+      content: '';
+      display: block;
+      width: 36px;
+      height: .5px;
+      background: var(--gold);
+      opacity: .5;
+    }
+    .hero h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(30px, 5vw, 62px);
+      font-weight: 600;
+      letter-spacing: .05em;
+      line-height: 1.12;
+      color: var(--text);
+      margin-bottom: 28px;
+      position: relative;
+      animation: fadeUp .8s .1s ease both;
+    }
+    .hero h1 em { color: var(--gold); font-style: normal; }
+    .hero-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 21px;
+      font-weight: 300;
+      font-style: italic;
+      color: var(--text-muted);
+      max-width: 580px;
+      margin-bottom: 52px;
+      line-height: 1.75;
+      position: relative;
+      animation: fadeUp .8s .2s ease both;
+    }
+    .hero-cta {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: .26em;
+      color: var(--black);
+      background: var(--gold);
+      text-decoration: none;
+      padding: 17px 54px;
+      position: relative;
+      transition: background .2s;
+      animation: fadeUp .8s .3s ease both;
+    }
+    .hero-cta:hover { background: var(--gold-light); }
+    .hero-scroll {
+      margin-top: 80px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      position: relative;
+      animation: fadeUp .8s .5s ease both;
+    }
+    .hero-scroll span {
+      font-size: 10px;
+      letter-spacing: .28em;
+      color: var(--text-dim);
+      text-transform: uppercase;
+    }
+    .scroll-line {
+      width: .8px;
+      height: 56px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      opacity: .35;
+      animation: scrollPulse 2s infinite;
+    }
+
+    /* ── STATS ── */
+    .stats-bar {
+      background: var(--surface);
+      border-top: 1px solid var(--gold-border);
+      border-bottom: 1px solid var(--gold-border);
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .stat {
+      padding: 36px 32px;
+      text-align: center;
+      border-right: 1px solid var(--gold-border);
+      transition: background .2s;
+    }
+    .stat:last-child { border-right: none; }
+    .stat:hover { background: var(--surface-2); }
+    .stat-val {
+      display: block;
+      font-family: 'Cinzel', serif;
+      font-size: 28px;
+      font-weight: 600;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 9px;
+    }
+    .stat-lbl {
+      font-size: 10.5px;
+      letter-spacing: .18em;
+      color: var(--text-dim);
+      text-transform: uppercase;
+    }
+
+    /* ── PROGRAMS ── */
+    .programs {
+      padding: 110px 56px;
+      max-width: 1160px;
+      margin: 0 auto;
+    }
+    .section-header {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+    .eyebrow {
+      display: block;
+      font-size: 11px;
+      letter-spacing: .3em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    .section-header h2 {
+      font-family: 'Cinzel', serif;
+      font-size: 30px;
+      font-weight: 600;
+      letter-spacing: .08em;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+    .section-header p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px;
+      font-style: italic;
+      color: var(--text-muted);
+    }
+    .programs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--gold-border);
+      border: 1px solid var(--gold-border);
+    }
+    .program-card {
+      background: var(--surface);
+      padding: 38px 34px;
+      transition: background .25s;
+      cursor: default;
+    }
+    .program-card:hover { background: var(--surface-2); }
+    .program-num {
+      display: block;
+      font-family: 'Cinzel', serif;
+      font-size: 12px;
+      color: var(--gold);
+      opacity: .55;
+      letter-spacing: .14em;
+      margin-bottom: 16px;
+    }
+    .program-name {
+      display: block;
+      font-family: 'Cinzel', serif;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: .04em;
+      color: var(--text);
+      margin-bottom: 13px;
+    }
+    .program-card p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 16.5px;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+    .program-tag {
+      display: inline-block;
+      margin-top: 18px;
+      font-size: 10px;
+      letter-spacing: .16em;
+      color: var(--gold);
+      opacity: .7;
+      text-transform: uppercase;
+      border: 1px solid var(--gold-border);
+      padding: 4px 10px;
+    }
+
+    /* ── WHY ── */
+    .why {
+      padding: 80px 56px;
+      background: var(--surface);
+      border-top: 1px solid var(--gold-border);
+      border-bottom: 1px solid var(--gold-border);
+    }
+    .why-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .why-left h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 26px;
+      font-weight: 600;
+      letter-spacing: .06em;
+      color: var(--text);
+      line-height: 1.3;
+      margin-bottom: 20px;
+    }
+    .why-left p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px;
+      font-style: italic;
+      color: var(--text-muted);
+      line-height: 1.75;
+    }
+    .why-pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--gold-border);
+      border: 1px solid var(--gold-border);
+    }
+    .pillar {
+      background: var(--black);
+      padding: 30px 26px;
+    }
+    .pillar-icon {
+      display: block;
+      width: 28px;
+      height: 2px;
+      background: var(--gold);
+      margin-bottom: 20px;
+      opacity: .6;
+    }
+    .pillar h4 {
+      font-family: 'Cinzel', serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: .05em;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+    .pillar p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 15.5px;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    /* ── FORM SECTION ── */
+    .form-section {
+      padding: 110px 56px;
+      position: relative;
+      background:
+        radial-gradient(ellipse 55% 40% at 50% 100%, rgba(196,164,85,.055) 0%, transparent 70%),
+        var(--black);
+    }
+    .form-section::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(to right, transparent 0%, var(--gold) 50%, transparent 100%);
+      opacity: .3;
+    }
+    .form-inner {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .form-meta {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--gold-border);
+      border: 1px solid var(--gold-border);
+      margin-bottom: 48px;
+    }
+    .form-meta-item {
+      background: var(--surface);
+      padding: 22px 24px;
+      text-align: center;
+    }
+    .form-meta-item span {
+      display: block;
+      font-size: 10px;
+      letter-spacing: .18em;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      margin-bottom: 7px;
+    }
+    .form-meta-item strong {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--gold);
+    }
+    .form-wrapper {
+      border: 1px solid var(--gold-border);
+      overflow: hidden;
+      background: #fff;
+    }
+    .form-wrapper iframe {
+      display: block;
+      width: 100%;
+      min-height: 4000px;
+      border: none;
+    }
+    .form-note {
+      margin-top: 28px;
+      padding: 20px 24px;
+      border: 1px solid var(--gold-border);
+      border-left: 3px solid var(--gold);
+      background: var(--surface);
+    }
+    .form-note p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 15.5px;
+      font-style: italic;
+      color: var(--text-muted);
+      line-height: 1.75;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--gold-border);
+      padding: 60px 56px 48px;
+      text-align: center;
+    }
+    footer img {
+      height: 34px;
+      margin-bottom: 28px;
+      opacity: .6;
+      display: block;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .footer-rule {
+      width: 40px;
+      height: .5px;
+      background: var(--gold);
+      opacity: .3;
+      margin: 0 auto 24px;
+    }
+    footer .disclaimer {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 14.5px;
+      color: var(--text-dim);
+      max-width: 720px;
+      margin: 0 auto 28px;
+      line-height: 1.85;
+    }
+    footer .copy {
+      font-size: 11px;
+      letter-spacing: .18em;
+      color: var(--text-dim);
+      opacity: .6;
+      text-transform: uppercase;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes scrollPulse {
+      0%, 100% { opacity: .35; }
+      50%       { opacity: .7; }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 0 24px; }
+      .nav-link { display: none; }
+      .hero { padding: 120px 28px 80px; }
+      .stats-bar { grid-template-columns: repeat(2, 1fr); }
+      .stat:nth-child(2) { border-right: none; }
+      .programs { padding: 70px 24px; }
+      .programs-grid { grid-template-columns: 1fr; }
+      .why { padding: 60px 24px; }
+      .why-inner { grid-template-columns: 1fr; gap: 40px; }
+      .why-pillars { grid-template-columns: 1fr; }
+      .form-section { padding: 70px 24px; }
+      .form-meta { grid-template-columns: 1fr; }
+      footer { padding: 48px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── NAV ── -->
+  <nav>
+    <img src="https://www.jotform.com/uploads/Wharton_Nick/form_files/Valyrian_Capital_White.69dd6dd3692de8.31000020.png" alt="Valyrian Capital">
+    <div class="nav-right">
+      <a href="#programs" class="nav-link">LOAN PROGRAMS</a>
+      <a href="#apply" class="nav-link">APPLY</a>
+      <a href="#apply" class="nav-cta">REQUEST A QUOTE</a>
+    </div>
+  </nav>
+
+  <!-- ── HERO ── -->
+  <section class="hero">
+    <div class="hero-glow"></div>
+    <div class="hero-grid"></div>
+    <p class="hero-eyebrow">Private Capital · Real Estate Funding</p>
+    <h1>Fund Your Next Deal<br>With <em>Valyrian Capital</em></h1>
+    <p class="hero-sub">Fast, flexible hard money lending for fix &amp; flip, bridge, cash-out, and long-term rental strategies. Experience-based pricing. No bureaucracy.</p>
+    <a href="#apply" class="hero-cta">REQUEST A PRICING QUOTE</a>
+    <div class="hero-scroll">
+      <span>Explore</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ── STATS ── -->
+  <div class="stats-bar">
+    <div class="stat">
+      <span class="stat-val">Fast</span>
+      <span class="stat-lbl">Close in days, not months</span>
+    </div>
+    <div class="stat">
+      <span class="stat-val">6</span>
+      <span class="stat-lbl">Loan programs available</span>
+    </div>
+    <div class="stat">
+      <span class="stat-val">Entity</span>
+      <span class="stat-lbl">Loans made to your LLC</span>
+    </div>
+    <div class="stat">
+      <span class="stat-val">ACH</span>
+      <span class="stat-lbl">Simple monthly payments</span>
+    </div>
+  </div>
+
+  <!-- ── LOAN PROGRAMS ── -->
+  <section class="programs" id="programs">
+    <div class="section-header">
+      <span class="eyebrow">Lending Solutions</span>
+      <h2>OUR LOAN PROGRAMS</h2>
+      <p>Structured capital for every stage of your investment strategy.</p>
+    </div>
+    <div class="programs-grid">
+      <div class="program-card">
+        <span class="program-num">01</span>
+        <span class="program-name">Fix &amp; Flip</span>
+        <p>Short-term acquisition and rehab financing. Fund the purchase and renovation of your next investment property with speed and certainty.</p>
+        <span class="program-tag">Short-Term</span>
+      </div>
+      <div class="program-card">
+        <span class="program-num">02</span>
+        <span class="program-name">12-Month Bridge</span>
+        <p>Bridge the gap between acquisition and your long-term exit strategy. Flexible terms designed for transitional financing situations.</p>
+        <span class="program-tag">Short-Term</span>
+      </div>
+      <div class="program-card">
+        <span class="program-num">03</span>
+        <span class="program-name">Cash-Out Refinance</span>
+        <p>Unlock equity from existing investment properties to fuel your next acquisition, fund a rehab, or accelerate portfolio growth.</p>
+        <span class="program-tag">Refinance</span>
+      </div>
+      <div class="program-card">
+        <span class="program-num">04</span>
+        <span class="program-name">30-Year Rate &amp; Term</span>
+        <p>No seasoning required. Permanent financing on investment properties without the standard waiting period imposed by conventional lenders.</p>
+        <span class="program-tag">Long-Term</span>
+      </div>
+      <div class="program-card">
+        <span class="program-num">05</span>
+        <span class="program-name">DSCR — Purchase</span>
+        <p>Long and short-term rental acquisitions on 30-year terms. Qualify based on property cash flow — not personal tax returns or W2 income.</p>
+        <span class="program-tag">Rental · Purchase</span>
+      </div>
+      <div class="program-card">
+        <span class="program-num">06</span>
+        <span class="program-name">DSCR — Refinance</span>
+        <p>Refinance your existing rental portfolio onto stable 30-year terms. Stabilize your debt structure and maximize long-term cash flow.</p>
+        <span class="program-tag">Rental · Refi</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── WHY VALYRIAN ── -->
+  <div class="why">
+    <div class="why-inner">
+      <div class="why-left">
+        <h3>Capital Built for Investors, Not Banks</h3>
+        <p>We fund deals that conventional lenders won't touch — and we move fast enough to compete at auction.</p>
+      </div>
+      <div class="why-pillars">
+        <div class="pillar">
+          <span class="pillar-icon"></span>
+          <h4>Experience Rewarded</h4>
+          <p>Your track record drives your rate. More deals completed means more favorable terms — automatically.</p>
+        </div>
+        <div class="pillar">
+          <span class="pillar-icon"></span>
+          <h4>No Red Tape</h4>
+          <p>Decisions are made by people who understand real estate investing, not underwriters checking boxes.</p>
+        </div>
+        <div class="pillar">
+          <span class="pillar-icon"></span>
+          <h4>Entity-Based Lending</h4>
+          <p>All loans are issued to your business entity with a personal guarantee — protecting and building your business credit.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── FORM SECTION ── -->
+  <section class="form-section" id="apply">
+    <div class="form-inner">
+      <div class="section-header">
+        <span class="eyebrow">Get Started</span>
+        <h2>REQUEST A PRICING QUOTE</h2>
+        <p>Complete the form below and our team will respond with tailored loan scenarios for your deal.</p>
+      </div>
+
+      <div class="form-meta">
+        <div class="form-meta-item">
+          <span>Response Time</span>
+          <strong>Same Business Day</strong>
+        </div>
+        <div class="form-meta-item">
+          <span>Approval Deposit</span>
+          <strong>$995 at Approval</strong>
+        </div>
+        <div class="form-meta-item">
+          <span>Payments</span>
+          <strong>ACH Auto-Draft</strong>
+        </div>
+      </div>
+
+      <div class="form-wrapper">
+        <iframe
+          id="JotFormIFrame"
+          title="Valyrian Capital — Pricing Quote"
+          src="https://form.jotform.com/261027079992162"
+          scrolling="no"
+          allow="geolocation; microphone; camera"
+          allowtransparency="true"
+          allowfullscreen="true">
+        </iframe>
+      </div>
+
+      <div class="form-note">
+        <p>Loans are made to a business entity and personally guaranteed by its principals. Experience is not required; however, LTV limits and interest rates are based on investment history within the last 3 years — properties flipped or held as rentals deeded in the borrower's business or personal name.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <img src="https://www.jotform.com/uploads/Wharton_Nick/form_files/Valyrian_Capital_White.69dd6dd3692de8.31000020.png" alt="Valyrian Capital">
+    <div class="footer-rule"></div>
+    <p class="disclaimer">
+      Valyrian Capital provides private lending solutions for real estate investors. All loans are originated to business entities with personal guarantees. A $995 legal deposit is collected toward closing costs upon loan approval. All loans require monthly payments via ACH auto-withdrawal. This is not an offer to lend. All terms are subject to underwriting review and approval.
+    </p>
+    <p class="copy">© 2025 Valyrian Capital · All Rights Reserved</p>
+  </footer>
+
+  <script>
+    // JotForm iframe auto-resize listener
+    window.addEventListener('message', function(e) {
+      if (!e.data || typeof e.data !== 'string') return;
+      try {
+        var d = JSON.parse(e.data);
+        if (d.action === 'setHeight') {
+          document.getElementById('JotFormIFrame').style.minHeight = (parseInt(d.height) + 60) + 'px';
+        }
+        if (d.action === 'reloadPage') window.location.reload();
+      } catch(err) {}
+    }, false);
+
+    // Smooth anchor offset for fixed nav
+    document.querySelectorAll('a[href^="#"]').forEach(function(a) {
+      a.addEventListener('click', function(e) {
+        var id = this.getAttribute('href').slice(1);
+        var el = document.getElementById(id);
+        if (el) {
+          e.preventDefault();
+          window.scrollTo({ top: el.getBoundingClientRect().top + window.pageYOffset - 80, behavior: 'smooth' });
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
